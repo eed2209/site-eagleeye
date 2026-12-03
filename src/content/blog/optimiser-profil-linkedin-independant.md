@@ -1,12 +1,16 @@
 ---
-title: "Optimiser son profil LinkedIn quand on est indépendant : la checklist complète"
-description: "Titre, photo, section Infos, recommandations : la checklist en 7 points pour transformer votre profil LinkedIn en page de vente qui attire vos clients."
-date: 2026-07-16
 draft: false
-keywords: ["optimiser profil linkedin", "profil linkedin indépendant", "titre linkedin"]
-pilier: "/offres/formation-linkedin/"
-category: "Profil LinkedIn"
-scanCta: "Votre profil LinkedIn convertit-il vos visiteurs en clients ? Scannez-le en 2 minutes et recevez votre score sur 100 avec vos 3 actions prioritaires."
+title: Optimiser son profil LinkedIn quand on est indépendant :// la checklist complète
+description: 'Titre, photo, section Infos, recommandations : la checklist en 7 points pour transformer votre profil LinkedIn en page de vente qui attire vos clients.'
+date: 2026-07-16
+keywords:
+  - optimiser profil linkedin
+  - profil linkedin indépendant
+  - titre linkedin
+pilier: /offres/formation-linkedin/
+category: Profil LinkedIn
+titleBreak: false
+scanCta: Votre profil LinkedIn convertit-il vos visiteurs en clients ? Scannez-le en 2 minutes et recevez votre score sur 100 avec vos 3 actions prioritaires.
 ---
 
 Votre profil LinkedIn est visité avant chaque rendez-vous. Avant chaque réponse à un message. Avant chaque mise en relation.
