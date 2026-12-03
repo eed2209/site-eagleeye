@@ -50,7 +50,7 @@ const fmtDate = (d) => d.toLocaleDateString('fr-FR', { year: 'numeric', month: '
                 {post.data.category && <span class="post-card-cat">{post.data.category}</span>}
                 <span class="post-card-date">{fmtDate(post.data.date)}</span>
               </span>
-              <h2 class="post-card-title">{post.data.title.replace(/\s*\/\/\s*/g, ' ')}</h2>
+              <h2 class="post-card-title">{post.data.title.split(/\s*\/\/\s*/).filter(Boolean).map((line, i) => (<>{i > 0 && <br />}{line}</>))}</h2>
               <p class="post-card-desc">{post.data.description}</p>
               <span class="post-card-more">Lire l'article →</span>
             </a>
