@@ -1152,10 +1152,10 @@
 .webinar-banner p{margin:0;color:var(--muted);font-size:.92rem;max-width:52ch}
 .webinar-banner .btn{
   margin:0;white-space:nowrap;
-  background:linear-gradient(100deg,#D92632,#FF5A45);
-  box-shadow:0 10px 26px -12px rgba(217,38,50,.55);
+  background:linear-gradient(100deg,#6E1423,#9B1C31);
+  box-shadow:0 10px 26px -12px rgba(110,20,35,.6);
 }
-.webinar-banner .btn:hover{box-shadow:0 16px 32px -12px rgba(217,38,50,.65)}
+.webinar-banner .btn:hover{filter:brightness(1.08);box-shadow:0 16px 32px -12px rgba(110,20,35,.7)}
 
 /* ---------- Pages commerciales : preuves + citations clients ---------- */
 .proof-row{
