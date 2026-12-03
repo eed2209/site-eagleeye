@@ -1,4 +1,4 @@
-# Calendrier éditorial SEO — Eagle Eye Digital
+# Calendrier éditorial SEO - Eagle Eye Digital
 
 Objectif : un article par semaine. Chaque article vise un mot-clé principal et fait un lien
 vers sa page pilier (maillage interne). Priorité = combinaison intérêt commercial × faisabilité
@@ -9,9 +9,10 @@ vers sa page pilier (maillage interne). Priorité = combinaison intérêt commer
 | # | Sujet | Mot-clé principal | Priorité | Statut |
 |---|-------|-------------------|----------|--------|
 | 1 | Optimiser son profil LinkedIn : la checklist | optimiser profil linkedin | Haute | ✅ Publié |
-| 2 | Titre LinkedIn : 15 exemples pour indépendants | titre linkedin exemple | Haute | À écrire |
+| 2 | Titre LinkedIn : 15 exemples pour indépendants | titre linkedin exemple | Haute | ✅ Publié |
 | 3 | La section Infos qui vend : structure + modèles | résumé linkedin exemple | Moyenne | À écrire |
 | 4 | Bannière LinkedIn : dimensions et bonnes pratiques | bannière linkedin | Moyenne | À écrire |
+| 4b | À quelle fréquence publier sur LinkedIn | fréquence publication linkedin | Moyenne | ✅ Publié |
 
 ## Grappe 2 : la prospection (pilier : /offres/accompagnement-prospection/)
 
@@ -36,7 +37,7 @@ vers sa page pilier (maillage interne). Priorité = combinaison intérêt commer
 
 | # | Sujet | Mot-clé principal | Priorité | Statut |
 |---|-------|-------------------|----------|--------|
-| 14 | Organiser un webinaire qui génère des rendez-vous | organiser un webinaire | Moyenne | À écrire |
+| 14 | Organiser un webinaire qui génère des rendez-vous | organiser un webinaire | Moyenne | ✅ Programmé 10/12 |
 | 15 | Du contact LinkedIn au rendez-vous : le tunnel complet | tunnel de prospection | Moyenne | À écrire |
 
 ## Grappe 5 : multicanal (pilier : /offres/campagnes-multicanales/)
@@ -50,7 +51,7 @@ vers sa page pilier (maillage interne). Priorité = combinaison intérêt commer
 
 | # | Sujet | Mot-clé principal | Priorité | Statut |
 |---|-------|-------------------|----------|--------|
-| 18 | Formation LinkedIn à Toulouse : le guide | formation linkedin toulouse | Haute | À écrire |
+| 18 | Formation LinkedIn à Toulouse : le guide | formation linkedin toulouse | Haute | ✅ Publié |
 | 19 | Réseauter à Toulouse quand on est indépendant | réseau entrepreneurs toulouse | Basse | À écrire |
 | 20 | L'Indépendance Day : ce qui s'y passe vraiment | indépendance day toulouse | Moyenne | À écrire |
 
