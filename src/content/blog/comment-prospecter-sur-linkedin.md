@@ -1,13 +1,16 @@
 ---
-title: "Comment prospecter sur LinkedIn quand on est indépendant : la méthode en 5 étapes"
-description: "Ciblage, connexion, conversation, relance, rendez-vous : la méthode complète pour prospecter sur LinkedIn sans harceler personne, avec les chiffres à suivre."
-date: 2026-07-16
 draft: false
-keywords: ["comment prospecter sur linkedin", "prospection linkedin", "prospection linkedin indépendant"]
-pilier: "/offres/accompagnement-prospection/"
-category: "Prospection"
-scanCta: "Vous prospectez mais trop peu de rendez-vous arrivent ? Scannez votre profil et votre méthode en 2 minutes et recevez vos 3 actions prioritaires."
+title: Comment prospecter sur LinkedIn quand on est indépendant :// la méthode en 5 étapes
+description: 'Ciblage, connexion, conversation, relance, rendez-vous : la méthode complète pour prospecter sur LinkedIn sans harceler personne, avec les chiffres à suivre.'
+date: 2026-07-16
+keywords:
+  - comment prospecter sur linkedin
+  - prospection linkedin
+  - prospection linkedin indépendant
+pilier: /offres/accompagnement-prospection/
+category: Prospection
 titleBreak: true
+scanCta: Vous prospectez mais trop peu de rendez-vous arrivent ? Scannez votre profil et votre méthode en 2 minutes et recevez vos 3 actions prioritaires.
 ---
 
 Prospecter sur LinkedIn, ce n'est pas envoyer 200 messages copiés-collés par jour.
