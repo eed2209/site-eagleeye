@@ -1,6 +1,6 @@
 ---
 draft: false
-title: 'À quelle fréquence publier sur LinkedIn : le bon rythme pour un indépendant'
+title: À quelle fréquence publier sur LinkedIn ://le bon rythme pour un indépendant
 description: 1, 3 ou 5 posts par semaine ? Le bon rythme de publication sur LinkedIn dépend moins du nombre que de la régularité. Voici comment trouver le vôtre et le tenir.
 date: 2026-11-26
 keywords:
@@ -9,8 +9,8 @@ keywords:
   - nombre de posts linkedin par semaine
 pilier: /offres/formation-linkedin/
 category: Contenu & visibilité
-scanCta: "Vous publiez régulièrement mais ça ne génère rien ? Scannez votre profil en 2 minutes et recevez vos 3 actions prioritaires."
 titleBreak: true
+scanCta: Vous publiez régulièrement mais ça ne génère rien ? Scannez votre profil en 2 minutes et recevez vos 3 actions prioritaires.
 ---
 
 **« Combien de fois par semaine dois-je publier sur LinkedIn ? »** C'est l'une des premières questions que se posent les indépendants qui veulent se rendre visibles sur le réseau.
