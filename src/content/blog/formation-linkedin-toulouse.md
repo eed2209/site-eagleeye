@@ -2,15 +2,15 @@
 draft: false
 title: 'Formation LinkedIn à Toulouse : le guide pour indépendants et TPE'
 description: Vous cherchez une formation LinkedIn à Toulouse ? Ce que vous devez apprendre, pour qui c'est fait, et pourquoi être accompagné par une agence qui connaît le tissu local change tout.
-date: 2026-12-10
+date: 2026-12-03
 keywords:
   - formation linkedin toulouse
   - formation linkedin
   - se former à linkedin toulouse
 pilier: /offres/formation-linkedin/
 category: Local & Toulouse
-scanCta: "Avant de vous former, voyez où vous en êtes : scannez votre profil en 2 minutes et recevez votre score sur 100 avec vos 3 actions prioritaires."
 titleBreak: true
+scanCta: 'Avant de vous former, voyez où vous en êtes : scannez votre profil en 2 minutes et recevez votre score sur 100 avec vos 3 actions prioritaires.'
 ---
 
 Vous êtes indépendant ou dirigeant de TPE à Toulouse, et vous savez que LinkedIn pourrait vous apporter des clients. Mais entre un profil qui dort, des posts qui ne décollent pas et des messages de prospection qui restent sans réponse, vous tournez en rond.
