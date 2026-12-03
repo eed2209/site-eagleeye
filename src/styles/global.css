@@ -946,6 +946,17 @@
 /* Images d'article : responsives et centrees par defaut (ne depassent jamais
    la largeur du texte). Pour fixer une taille, voir les classes/width ci-dessous. */
 .prose img{display:block;height:auto;max-width:100%;margin:24px auto;border-radius:12px;box-shadow:var(--shadow)}
+/* Images animées : conteneur cliquable pause/lecture (JS des pages article) */
+.prose .anim-wrap{position:relative;display:block;width:fit-content;margin:24px auto;cursor:pointer;border-radius:12px}
+.prose .anim-wrap img{margin:0}
+.prose .anim-wrap::after{
+  content:"❚❚";position:absolute;right:10px;bottom:10px;
+  background:rgba(0,0,0,.55);color:#fff;font-size:.68rem;line-height:1;
+  padding:7px 9px;border-radius:999px;pointer-events:none;
+  opacity:0;transition:opacity .15s ease;
+}
+.prose .anim-wrap:hover::after,.prose .anim-wrap:focus-visible::after{opacity:1}
+.prose .anim-wrap.is-paused::after{content:"▶";opacity:1}
 /* Tailles rapides : ajouter une classe sur l'image dans le board.
    Ex : <img src="/images/photo.webp" alt="..." class="img-s"> */
 .prose img.img-s{max-width:300px}

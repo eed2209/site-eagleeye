@@ -88,4 +88,65 @@ const articleSchema = {
     )}
   </main>
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+
+  <script>
+    // Images animées (WebP animé converti depuis GIF, ou GIF) : clic = pause/lecture.
+    // La pause fige l'image sur une frame via canvas ; relancer restaure la source.
+    (function () {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll('main.prose img').forEach(async (img) => {
+        const src = img.currentSrc || img.src;
+        if (!/\.(webp|gif)(\?|$)/i.test(src)) return;
+        let animated = /\.gif(\?|$)/i.test(src);
+        if (!animated) {
+          try {
+            const res = await fetch(src, { headers: { Range: 'bytes=0-199' } });
+            const head = new Uint8Array((await res.arrayBuffer()).slice(0, 200));
+            let s = '';
+            head.forEach((b) => { s += String.fromCharCode(b); });
+            animated = s.includes('ANIM') || s.includes('ANMF');
+          } catch { return; }
+        }
+        if (!animated) return;
+
+        const wrap = document.createElement('span');
+        wrap.className = 'anim-wrap';
+        img.parentNode.insertBefore(wrap, img);
+        wrap.appendChild(img);
+        wrap.setAttribute('role', 'button');
+        wrap.setAttribute('tabindex', '0');
+        wrap.setAttribute('aria-label', "Mettre en pause ou relancer l'animation");
+        wrap.title = "Cliquer pour mettre en pause / relancer";
+
+        let frozen = null;
+        const toggle = () => {
+          if (wrap.classList.contains('is-paused')) {
+            img.src = src;
+            wrap.classList.remove('is-paused');
+          } else {
+            if (!frozen) {
+              if (!img.naturalWidth) return;
+              const c = document.createElement('canvas');
+              c.width = img.naturalWidth;
+              c.height = img.naturalHeight;
+              c.getContext('2d').drawImage(img, 0, 0);
+              try { frozen = c.toDataURL('image/png'); } catch { return; }
+            }
+            img.src = frozen;
+            wrap.classList.add('is-paused');
+          }
+        };
+        wrap.addEventListener('click', toggle);
+        wrap.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        });
+
+        // Préférence « réduire les animations » du système : pause par défaut.
+        if (reduce) {
+          if (img.complete) toggle();
+          else img.addEventListener('load', toggle, { once: true });
+        }
+      });
+    })();
+  </script>
 </Base>
