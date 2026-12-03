@@ -1,12 +1,16 @@
 ---
-title: "Le SSI LinkedIn (Social Selling Index) : à quoi il sert vraiment"
-description: "Le SSI LinkedIn mesure votre activité, pas vos résultats. Voici comment le consulter gratuitement, ce qu'il veut dire, et les chiffres qui comptent davantage."
-date: 2026-07-16
 draft: false
-keywords: ["ssi linkedin", "social selling index", "score linkedin"]
-pilier: "/diagnostic-linkedin/"
-category: "Mesure & résultats"
-scanCta: "Le SSI mesure votre activité, pas vos résultats. Scannez ce qui compte vraiment en 2 minutes et recevez votre score sur 100 avec vos 3 actions prioritaires."
+title: Le SSI LinkedIn (Social Selling Index) ://à quoi il sert vraiment
+description: Le SSI LinkedIn mesure votre activité, pas vos résultats. Voici comment le consulter gratuitement, ce qu'il veut dire, et les chiffres qui comptent davantage.
+date: 2026-07-16
+keywords:
+  - ssi linkedin
+  - social selling index
+  - score linkedin
+pilier: /diagnostic-linkedin/
+category: Mesure & résultats
+titleBreak: false
+scanCta: Le SSI mesure votre activité, pas vos résultats. Scannez ce qui compte vraiment en 2 minutes et recevez votre score sur 100 avec vos 3 actions prioritaires.
 ---
 
 <img src="/images/ssi-score.webp" alt="Exemple de score SSI LinkedIn : 88 sur 100, réparti sur les 4 piliers" style="width:520px;max-width:100%;height:auto;border-radius:8px;" />
