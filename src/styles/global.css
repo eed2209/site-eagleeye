@@ -1040,6 +1040,11 @@
 .cat-select-val{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .cat-select .cat-count{margin-left:0}
 .cat-select-caret{margin-left:auto;font-size:1rem;color:var(--muted)}
+.cat-quick-row{display:flex;gap:8px;margin-top:10px;overflow:hidden}
+.cat-quick{flex:0 0 auto;white-space:nowrap;font:inherit;font-size:.8rem;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid var(--edge);background:var(--panel);color:var(--muted);cursor:pointer;transition:color .15s ease,border-color .15s ease}
+.cat-quick[hidden]{display:none}
+.cat-quick.is-active{background:var(--grad);border-color:transparent;color:#fff}
+.cat-quick-more{border-style:dashed;color:var(--ink)}
 .cat-sheet{position:fixed;inset:auto 0 0 0;margin:0;width:100%;max-width:100%;max-height:80vh;padding:0;border:1px solid var(--edge);border-bottom:0;border-radius:20px 20px 0 0;background:var(--panel);color:var(--ink);overflow:auto;overscroll-behavior:contain;animation:sheetUp .22s ease-out}
 .cat-sheet.is-closing{animation:sheetDown .18s ease-in forwards}
 .cat-sheet::backdrop{background:rgba(1,10,45,.55)}

@@ -10,6 +10,9 @@ const posts = (await getCollection('blog', ({ data }) => data.draft !== true && 
 );
 const categories = [...new Set(posts.map((p) => p.data.category).filter(Boolean))].sort();
 const counts = Object.fromEntries(categories.map((c) => [c, posts.filter((p) => p.data.category === c).length]));
+// mobile : apercu des 2 categories les plus fournies sous le menu
+const quickCats = [...categories].sort((a, b) => counts[b] - counts[a] || a.localeCompare(b)).slice(0, 2);
+const moreCount = categories.length - quickCats.length;
 const fmtDate = (d) => d.toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 <Base
@@ -54,6 +57,14 @@ const fmtDate = (d) => d.toLocaleDateString('fr-FR', { year: 'numeric', month: '
           <span class="cat-count" id="catSelectCount">{posts.length}</span>
           <span class="cat-select-caret" aria-hidden="true">▾</span>
         </button>
+        <div class="cat-quick-row">
+          {quickCats.map((c) => (
+            <button class="cat-quick" data-filter={c} type="button" aria-pressed="false">{c}</button>
+          ))}
+          {moreCount > 0 && (
+            <button class="cat-quick cat-quick-more" id="catQuickMore" type="button" aria-haspopup="dialog" aria-controls="catSheet" data-base={moreCount} aria-label="Voir toutes les catégories">+{moreCount}</button>
+          )}
+        </div>
         <dialog class="cat-sheet" id="catSheet" aria-labelledby="catSheetTitle">
           <div class="cat-sheet-head">
             <span class="cat-sheet-title" id="catSheetTitle">Filtrer par catégorie</span>
@@ -126,6 +137,7 @@ const fmtDate = (d) => d.toLocaleDateString('fr-FR', { year: 'numeric', month: '
         });
       }
       const opts = Array.from(document.querySelectorAll('.cat-opt'));
+      const quicks = Array.from(document.querySelectorAll('.cat-quick[data-filter]'));
       const sheet = document.getElementById('catSheet');
       const selectBtn = document.getElementById('catSelectBtn');
       const selectVal = document.getElementById('catSelectVal');
@@ -133,7 +145,7 @@ const fmtDate = (d) => d.toLocaleDateString('fr-FR', { year: 'numeric', month: '
 
       // filtre partage : onglets (PC) et panneau (mobile) restent synchronises
       const applyFilter = (f) => {
-        [...chips, ...opts].forEach((el) => {
+        [...chips, ...opts, ...quicks].forEach((el) => {
           const on = el.getAttribute('data-filter') === f;
           el.classList.toggle('is-active', on);
           el.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -166,9 +178,32 @@ const fmtDate = (d) => d.toLocaleDateString('fr-FR', { year: 'numeric', month: '
           }, 180);
         };
         sheet.addEventListener('close', () => document.documentElement.classList.remove('sheet-open'));
-        selectBtn.addEventListener('click', () => {
+        const openSheet = () => {
           sheet.showModal();
           document.documentElement.classList.add('sheet-open');
+        };
+        selectBtn.addEventListener('click', openSheet);
+        document.getElementById('catQuickMore')?.addEventListener('click', openSheet);
+        // petits ecrans : masque les raccourcis qui ne tiennent pas, ils passent dans le « +N »
+        const quickRow = document.querySelector('.cat-quick-row');
+        const moreBtn = document.getElementById('catQuickMore');
+        const fitQuicks = () => {
+          if (!quickRow || !quickRow.offsetParent) return;
+          quicks.forEach((q) => { q.hidden = false; });
+          let hiddenN = 0;
+          for (let i = quicks.length - 1; i >= 0 && quickRow.scrollWidth > quickRow.clientWidth; i--) {
+            quicks[i].hidden = true;
+            hiddenN++;
+          }
+          if (moreBtn) moreBtn.textContent = '+' + (Number(moreBtn.getAttribute('data-base')) + hiddenN);
+        };
+        fitQuicks();
+        window.addEventListener('resize', fitQuicks);
+        // raccourci : un 2e toucher sur la categorie active revient a « Tous »
+        quicks.forEach((q) => {
+          q.addEventListener('click', () => {
+            applyFilter(q.classList.contains('is-active') ? '*' : q.getAttribute('data-filter'));
+          });
         });
         document.getElementById('catSheetClose')?.addEventListener('click', closeSheet);
         // toucher le fond (hors panneau) ferme
