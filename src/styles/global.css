@@ -1007,6 +1007,14 @@
 .cat-tabs::before{left:0;background:linear-gradient(to right,var(--bg),transparent)}
 .cat-tabs::after{right:0;background:linear-gradient(to left,var(--bg),transparent)}
 .cat-tabs.fade-l::before,.cat-tabs.fade-r::after{opacity:1}
+.cat-arrow{display:none;position:absolute;top:50%;transform:translateY(calc(-50% - 1px));z-index:2;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid var(--edge);background:var(--panel);color:var(--ink);font:inherit;font-size:1.2rem;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s ease,border-color .15s ease}
+.cat-arrow:hover{border-color:var(--cyan)}
+.cat-arrow-l{left:0}
+.cat-arrow-r{right:0}
+@media (hover:hover) and (pointer:fine){
+  .cat-arrow{display:block}
+  .cat-tabs.fade-l .cat-arrow-l,.cat-tabs.fade-r .cat-arrow-r{opacity:1;pointer-events:auto}
+}
 .cat-tabs-track{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
 .cat-tabs-track::-webkit-scrollbar{display:none}
 .cat-chip{position:relative;flex:0 0 auto;scroll-snap-align:start;font:inherit;font-size:.92rem;font-weight:600;white-space:nowrap;padding:12px 0 14px;border:0;background:none;color:var(--muted);cursor:pointer;transition:color .15s ease}
@@ -1018,6 +1026,39 @@
 .cat-count{display:inline-block;margin-left:6px;font-size:.72rem;font-weight:600;color:var(--muted);opacity:.7;font-variant-numeric:tabular-nums}
 .cat-chip.is-active .cat-count{opacity:1}
 .cat-empty{color:var(--muted);margin-top:24px}
+
+/* Mobile : menu deroulant + panneau du bas a la place des onglets */
+.cat-mobile{display:none}
+@media (max-width:640px){
+  .cat-tabs{display:none}
+  .cat-mobile{display:block;margin:26px 0 0}
+}
+.cat-select{display:flex;align-items:center;gap:8px;width:100%;font:inherit;font-size:.95rem;text-align:left;padding:14px 18px;border-radius:14px;border:1px solid var(--edge);background:var(--panel);color:var(--ink);cursor:pointer;transition:border-color .15s ease}
+.cat-select:active,.cat-select:hover{border-color:var(--cyan)}
+.cat-select-label{color:var(--muted);font-weight:500}
+.cat-select-label::after{content:" :"}
+.cat-select-val{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cat-select .cat-count{margin-left:0}
+.cat-select-caret{margin-left:auto;font-size:1rem;color:var(--muted)}
+.cat-sheet{position:fixed;inset:auto 0 0 0;margin:0;width:100%;max-width:100%;max-height:80vh;padding:0;border:1px solid var(--edge);border-bottom:0;border-radius:20px 20px 0 0;background:var(--panel);color:var(--ink);overflow:auto;overscroll-behavior:contain;animation:sheetUp .22s ease-out}
+.cat-sheet.is-closing{animation:sheetDown .18s ease-in forwards}
+.cat-sheet::backdrop{background:rgba(1,10,45,.55)}
+.cat-sheet-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:18px 20px 14px;background:var(--panel);border-bottom:1px solid var(--edge)}
+.cat-sheet-head::before{content:"";position:absolute;top:7px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:var(--edge)}
+.cat-sheet-title{font-weight:700;font-size:1rem}
+.cat-sheet-close{width:34px;height:34px;border-radius:50%;border:1px solid var(--edge);background:none;color:var(--ink);font:inherit;font-size:.95rem;cursor:pointer}
+.cat-sheet-list{list-style:none;margin:0;padding:8px 10px calc(16px + env(safe-area-inset-bottom))}
+.cat-opt{display:flex;align-items:center;gap:12px;width:100%;font:inherit;font-size:1rem;text-align:left;padding:14px 12px;border:0;border-radius:12px;background:none;color:var(--ink);cursor:pointer}
+.cat-opt:active{background:rgba(71,207,230,.1)}
+.cat-opt.is-active{background:rgba(71,207,230,.12);font-weight:700}
+.cat-opt-dot{flex:0 0 auto;width:18px;height:18px;border-radius:50%;border:2px solid var(--edge)}
+.cat-opt.is-active .cat-opt-dot{border-color:var(--cyan);background:var(--grad);box-shadow:inset 0 0 0 3px var(--panel)}
+.cat-opt-name{flex:1}
+.cat-opt .cat-count{font-size:.8rem}
+html.sheet-open{overflow:hidden}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes sheetDown{to{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){.cat-sheet,.cat-sheet.is-closing{animation:none}}
 .faq dt{font-weight:600;color:var(--ink);margin-top:18px}
 .faq dd{margin:6px 0 0;color:var(--muted);max-width:68ch}
 

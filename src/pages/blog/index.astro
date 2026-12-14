@@ -9,6 +9,7 @@ const posts = (await getCollection('blog', ({ data }) => data.draft !== true && 
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
 const categories = [...new Set(posts.map((p) => p.data.category).filter(Boolean))].sort();
+const counts = Object.fromEntries(categories.map((c) => [c, posts.filter((p) => p.data.category === c).length]));
 const fmtDate = (d) => d.toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 <Base
@@ -34,13 +35,38 @@ const fmtDate = (d) => d.toLocaleDateString('fr-FR', { year: 'numeric', month: '
 
     {categories.length > 0 && (
       <nav class="cat-tabs" aria-label="Filtrer par catégorie">
+        <button class="cat-arrow cat-arrow-l" type="button" data-dir="-1" aria-label="Catégories précédentes" tabindex="-1">‹</button>
+        <button class="cat-arrow cat-arrow-r" type="button" data-dir="1" aria-label="Catégories suivantes" tabindex="-1">›</button>
         <div class="cat-tabs-track" id="catTrack">
           <button class="cat-chip is-active" data-filter="*" type="button" aria-pressed="true">Tous <span class="cat-count">{posts.length}</span></button>
           {categories.map((c) => (
-            <button class="cat-chip" data-filter={c} type="button" aria-pressed="false">{c} <span class="cat-count">{posts.filter((p) => p.data.category === c).length}</span></button>
+            <button class="cat-chip" data-filter={c} type="button" aria-pressed="false">{c} <span class="cat-count">{counts[c]}</span></button>
           ))}
         </div>
       </nav>
+    )}
+
+    {categories.length > 0 && (
+      <div class="cat-mobile">
+        <button class="cat-select" id="catSelectBtn" type="button" aria-haspopup="dialog" aria-controls="catSheet">
+          <span class="cat-select-label">Catégorie</span>
+          <span class="cat-select-val" id="catSelectVal">Tous</span>
+          <span class="cat-count" id="catSelectCount">{posts.length}</span>
+          <span class="cat-select-caret" aria-hidden="true">▾</span>
+        </button>
+        <dialog class="cat-sheet" id="catSheet" aria-labelledby="catSheetTitle">
+          <div class="cat-sheet-head">
+            <span class="cat-sheet-title" id="catSheetTitle">Filtrer par catégorie</span>
+            <button class="cat-sheet-close" id="catSheetClose" type="button" aria-label="Fermer">✕</button>
+          </div>
+          <ul class="cat-sheet-list">
+            <li><button class="cat-opt is-active" data-filter="*" data-label="Tous" type="button" aria-pressed="true"><span class="cat-opt-dot" aria-hidden="true"></span><span class="cat-opt-name">Tous</span><span class="cat-count">{posts.length}</span></button></li>
+            {categories.map((c) => (
+              <li><button class="cat-opt" data-filter={c} data-label={c} type="button" aria-pressed="false"><span class="cat-opt-dot" aria-hidden="true"></span><span class="cat-opt-name">{c}</span><span class="cat-count">{counts[c]}</span></button></li>
+            ))}
+          </ul>
+        </dialog>
+      </div>
     )}
 
     <section>
@@ -81,23 +107,79 @@ const fmtDate = (d) => d.toLocaleDateString('fr-FR', { year: 'numeric', month: '
         track.addEventListener('scroll', updateFade, { passive: true });
         window.addEventListener('resize', updateFade);
         updateFade();
+        // molette verticale -> defilement horizontal (souris sans trackpad)
+        track.addEventListener('wheel', (e) => {
+          if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+          const max = track.scrollWidth - track.clientWidth;
+          if (max <= 0) return;
+          const atStart = track.scrollLeft <= 0 && e.deltaY < 0;
+          const atEnd = track.scrollLeft >= max - 1 && e.deltaY > 0;
+          if (atStart || atEnd) return; // laisse la page defiler aux extremites
+          e.preventDefault();
+          track.scrollLeft += e.deltaY;
+        }, { passive: false });
+        tabs.querySelectorAll('.cat-arrow').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const dir = Number(btn.getAttribute('data-dir'));
+            track.scrollBy({ left: dir * track.clientWidth * 0.7, behavior: 'smooth' });
+          });
+        });
       }
+      const opts = Array.from(document.querySelectorAll('.cat-opt'));
+      const sheet = document.getElementById('catSheet');
+      const selectBtn = document.getElementById('catSelectBtn');
+      const selectVal = document.getElementById('catSelectVal');
+      const selectCount = document.getElementById('catSelectCount');
+
+      // filtre partage : onglets (PC) et panneau (mobile) restent synchronises
+      const applyFilter = (f) => {
+        [...chips, ...opts].forEach((el) => {
+          const on = el.getAttribute('data-filter') === f;
+          el.classList.toggle('is-active', on);
+          el.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        let shown = 0;
+        cards.forEach((card) => {
+          const ok = f === '*' || card.getAttribute('data-category') === f;
+          card.hidden = !ok;
+          if (ok) shown++;
+        });
+        if (empty) empty.hidden = shown !== 0;
+        const opt = opts.find((o) => o.getAttribute('data-filter') === f);
+        if (opt && selectVal) selectVal.textContent = opt.getAttribute('data-label');
+        if (selectCount) selectCount.textContent = String(shown);
+      };
+
       chips.forEach((chip) => {
         chip.addEventListener('click', () => {
-          chips.forEach((c) => { c.classList.remove('is-active'); c.setAttribute('aria-pressed', 'false'); });
-          chip.classList.add('is-active');
-          chip.setAttribute('aria-pressed', 'true');
+          applyFilter(chip.getAttribute('data-filter'));
           chip.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-          const f = chip.getAttribute('data-filter');
-          let shown = 0;
-          cards.forEach((card) => {
-            const ok = f === '*' || card.getAttribute('data-category') === f;
-            card.hidden = !ok;
-            if (ok) shown++;
-          });
-          if (empty) empty.hidden = shown !== 0;
         });
       });
+
+      if (sheet && selectBtn) {
+        const closeSheet = () => {
+          sheet.classList.add('is-closing');
+          setTimeout(() => {
+            sheet.classList.remove('is-closing');
+            sheet.close();
+          }, 180);
+        };
+        sheet.addEventListener('close', () => document.documentElement.classList.remove('sheet-open'));
+        selectBtn.addEventListener('click', () => {
+          sheet.showModal();
+          document.documentElement.classList.add('sheet-open');
+        });
+        document.getElementById('catSheetClose')?.addEventListener('click', closeSheet);
+        // toucher le fond (hors panneau) ferme
+        sheet.addEventListener('click', (e) => { if (e.target === sheet) closeSheet(); });
+        opts.forEach((opt) => {
+          opt.addEventListener('click', () => {
+            applyFilter(opt.getAttribute('data-filter'));
+            closeSheet();
+          });
+        });
+      }
     })();
   </script>
 </Base>
