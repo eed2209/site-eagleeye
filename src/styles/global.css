@@ -1001,10 +1001,22 @@
 .post-card-desc{color:var(--muted);font-size:.93rem;line-height:1.5;margin:0 0 18px;flex:1}
 .post-card-more{font-weight:600;color:var(--cyan);font-size:.88rem;margin-top:auto}
 /* Filtres par categorie (page blog) */
-.cat-filter{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
-.cat-chip{font:inherit;font-size:.85rem;font-weight:600;padding:8px 16px;border-radius:999px;border:1px solid var(--edge);background:var(--panel);color:var(--muted);cursor:pointer;transition:color .15s ease,border-color .15s ease,background .15s ease}
-.cat-chip:hover{color:var(--ink);border-color:var(--cyan)}
-.cat-chip.is-active{background:var(--grad);color:#fff;border-color:transparent}
+/* Barre d'onglets type media : une seule ligne, defilement horizontal, fondu sur les bords */
+.cat-tabs{position:relative;margin:30px 0 0;border-bottom:1px solid var(--edge)}
+.cat-tabs::before,.cat-tabs::after{content:"";position:absolute;top:0;bottom:1px;width:48px;pointer-events:none;opacity:0;transition:opacity .2s ease;z-index:1}
+.cat-tabs::before{left:0;background:linear-gradient(to right,var(--bg),transparent)}
+.cat-tabs::after{right:0;background:linear-gradient(to left,var(--bg),transparent)}
+.cat-tabs.fade-l::before,.cat-tabs.fade-r::after{opacity:1}
+.cat-tabs-track{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.cat-tabs-track::-webkit-scrollbar{display:none}
+.cat-chip{position:relative;flex:0 0 auto;scroll-snap-align:start;font:inherit;font-size:.92rem;font-weight:600;white-space:nowrap;padding:12px 0 14px;border:0;background:none;color:var(--muted);cursor:pointer;transition:color .15s ease}
+.cat-chip::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--grad);transform:scaleX(0);transition:transform .2s ease}
+.cat-chip:hover{color:var(--ink)}
+.cat-chip:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:4px}
+.cat-chip.is-active{color:var(--ink)}
+.cat-chip.is-active::after{transform:scaleX(1)}
+.cat-count{display:inline-block;margin-left:6px;font-size:.72rem;font-weight:600;color:var(--muted);opacity:.7;font-variant-numeric:tabular-nums}
+.cat-chip.is-active .cat-count{opacity:1}
 .cat-empty{color:var(--muted);margin-top:24px}
 .faq dt{font-weight:600;color:var(--ink);margin-top:18px}
 .faq dd{margin:6px 0 0;color:var(--muted);max-width:68ch}

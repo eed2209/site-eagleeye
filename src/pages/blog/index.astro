@@ -33,12 +33,14 @@ const fmtDate = (d) => d.toLocaleDateString('fr-FR', { year: 'numeric', month: '
     )}
 
     {categories.length > 0 && (
-      <div class="cat-filter" aria-label="Filtrer par catégorie">
-        <button class="cat-chip is-active" data-filter="*" type="button">Tous</button>
-        {categories.map((c) => (
-          <button class="cat-chip" data-filter={c} type="button">{c}</button>
-        ))}
-      </div>
+      <nav class="cat-tabs" aria-label="Filtrer par catégorie">
+        <div class="cat-tabs-track" id="catTrack">
+          <button class="cat-chip is-active" data-filter="*" type="button" aria-pressed="true">Tous <span class="cat-count">{posts.length}</span></button>
+          {categories.map((c) => (
+            <button class="cat-chip" data-filter={c} type="button" aria-pressed="false">{c} <span class="cat-count">{posts.filter((p) => p.data.category === c).length}</span></button>
+          ))}
+        </div>
+      </nav>
     )}
 
     <section>
@@ -66,10 +68,26 @@ const fmtDate = (d) => d.toLocaleDateString('fr-FR', { year: 'numeric', month: '
       const chips = Array.from(document.querySelectorAll('.cat-chip'));
       const cards = Array.from(document.querySelectorAll('#postGrid .post-card'));
       const empty = document.getElementById('catEmpty');
+      const track = document.getElementById('catTrack');
+      const tabs = track && track.parentElement;
+      // fondu à gauche/droite seulement quand il reste des onglets cachés
+      const updateFade = () => {
+        if (!track || !tabs) return;
+        const max = track.scrollWidth - track.clientWidth;
+        tabs.classList.toggle('fade-l', track.scrollLeft > 4);
+        tabs.classList.toggle('fade-r', track.scrollLeft < max - 4);
+      };
+      if (track) {
+        track.addEventListener('scroll', updateFade, { passive: true });
+        window.addEventListener('resize', updateFade);
+        updateFade();
+      }
       chips.forEach((chip) => {
         chip.addEventListener('click', () => {
-          chips.forEach((c) => c.classList.remove('is-active'));
+          chips.forEach((c) => { c.classList.remove('is-active'); c.setAttribute('aria-pressed', 'false'); });
           chip.classList.add('is-active');
+          chip.setAttribute('aria-pressed', 'true');
+          chip.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
           const f = chip.getAttribute('data-filter');
           let shown = 0;
           cards.forEach((card) => {
