@@ -1,5 +1,5 @@
 ---
-draft: false
+draft: true
 title: Prospection multicanale ://LinkedIn, email et publicité, le combo qui marche
 description: 'LinkedIn pour détecter, email pour installer la confiance, publicité pour accélérer : la méthode pour faire travailler les 3 canaux ensemble, sans disperser le budget.'
 date: 2026-12-18
