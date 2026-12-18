@@ -31,6 +31,8 @@ Ajouter l'email et la publicité ne remplace pas LinkedIn : ça prolonge son eff
 
 Chaque canal fait une seule chose bien. Les confondre, c'est le début de la dispersion.
 
+![](/images/maes-b-lost-in-a-field.gif)
+
 1. **LinkedIn : détecter et engager.** C'est le canal du premier contact humain : ciblage précis, demande de connexion, conversation. Voir [comment prospecter sur LinkedIn en 5 étapes](/blog/comment-prospecter-sur-linkedin/).
 2. **L'email : installer la confiance dans la durée.** Une séquence de 4 à 6 emails qui apporte un conseil à chaque envoi transforme un contact tiède en prospect qui vous connaît déjà avant le premier appel. C'est aussi le seul canal que vous possédez : il survit à un changement d'algorithme.
 3. **La publicité : accélérer et relancer.** Meta et Google touchent les prospects qui n'ont pas répondu sur LinkedIn ni ouvert vos emails. Une publicité de reciblage (retargeting) sur les visiteurs de votre page ou les inscrits à votre webinaire coûte nettement moins cher qu'une campagne d'acquisition à froid.
@@ -53,6 +55,8 @@ Dans l'ordre, voici le parcours qui coordonne les 3 canaux plutôt que de les ju
 👉 C'est exactement le Catalyseur de [notre méthode 3C+2](/methode/) : les mêmes maillons, démultipliés par l'automatisation.
 
 ## ➪ Les 3 erreurs qui gaspillent le budget
+
+![](/images/jetsons-money.gif)
 
 1. **Lancer les 3 canaux le même jour.** Sans socle LinkedIn qui convertit déjà, la publicité ne fait qu'amplifier un tunnel qui fuit. Réglez un canal avant d'ajouter le suivant.
 2. **Un message différent par canal.** Un prospect qui reçoit un ton sur LinkedIn, un autre par email et une promesse encore différente en publicité ne reconnaît plus votre offre. Le fond du message reste le même ; seul le format change.
