@@ -1,5 +1,5 @@
 ---
-draft: true
+draft: false
 title: Audit LinkedIn ://les 12 points à vérifier avant d'investir du temps
 description: 'Profil, activité, résultats : la checklist complète en 12 points pour auditer son LinkedIn et savoir exactement où investir son temps en priorité.'
 date: 2026-12-25
@@ -10,10 +10,12 @@ keywords:
 pilier: /diagnostic-linkedin/
 category: Mesure & résultats
 titleBreak: false
-scanCta: 'Plutôt que de passer en revue les 12 points vous-même, le diagnostic le fait en 2 minutes et vous donne vos 3 actions prioritaires.'
+scanCta: Plutôt que de passer en revue les 12 points vous-même, le diagnostic le fait en 2 minutes et vous donne vos 3 actions prioritaires.
 ---
 
 **Un audit LinkedIn consiste à passer en revue, point par point, votre profil, votre activité et vos résultats pour savoir exactement où investir votre temps.** Sans audit, on continue de publier et de prospecter sans savoir ce qui bloque vraiment.
+
+![](/images/sweeping-the-ocean-overwhelmed.gif)
 
 Voici les 12 points à vérifier, classés en 3 groupes : le profil, l'activité, les résultats.
 
@@ -44,6 +46,8 @@ Le détail complet de ces 5 points est dans notre [checklist du profil LinkedIn]
 10. **Le taux d'acceptation des demandes de connexion.** En dessous de 30 %, le ciblage est à revoir avant tout le reste.
 11. **Le taux de réponse aux messages.** En dessous de 15 %, c'est le message (ou le moment) qui ne fonctionne pas, pas forcément la cible.
 12. **Le nombre de rendez-vous obtenus par mois.** Le seul chiffre qui paie les factures. Un SSI élevé ou un réseau énorme ne valent rien si ce chiffre reste à zéro (notre article sur [le SSI LinkedIn](/blog/ssi-linkedin-social-selling-index/) détaille pourquoi).
+
+![](/images/B9720622465Z.1_20190829185104_000%2BGGMEBBJGK.1-0.jpg)
 
 ## ➪ Comment faire cet audit en pratique
 
