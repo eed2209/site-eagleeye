@@ -30,7 +30,7 @@ vers sa page pilier (maillage interne). Priorité = combinaison intérêt commer
 | # | Sujet | Mot-clé principal | Priorité | Statut |
 |---|-------|-------------------|----------|--------|
 | 11 | Le SSI LinkedIn : à quoi il sert vraiment | ssi linkedin | Haute | ✅ Publié |
-| 12 | Audit LinkedIn : les 12 points à vérifier | audit linkedin | Moyenne | À écrire |
+| 12 | Audit LinkedIn : les 12 points à vérifier | audit linkedin | Moyenne | ✅ Programmé 25/12 |
 | 13 | Les statistiques LinkedIn qui comptent (et les vanity metrics) | statistiques linkedin | Basse | À écrire |
 
 ## Grappe 4 : webinaire et conversion (pilier : /methode/)
@@ -45,7 +45,7 @@ vers sa page pilier (maillage interne). Priorité = combinaison intérêt commer
 | # | Sujet | Mot-clé principal | Priorité | Statut |
 |---|-------|-------------------|----------|--------|
 | 16 | Publicité LinkedIn : prix réels et alternatives | publicité linkedin prix | Moyenne | À écrire |
-| 17 | Prospection multicanale : LinkedIn + email + ads | prospection multicanale | Moyenne | À écrire |
+| 17 | Prospection multicanale : LinkedIn + email + ads | prospection multicanale | Moyenne | ✅ Publié |
 
 ## Grappe 6 : local Toulouse (piliers : /offres/ et /a-propos/)
 
